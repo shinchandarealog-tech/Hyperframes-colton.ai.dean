@@ -4,8 +4,8 @@ import sys,os,subprocess,json,hashlib
 from concurrent.futures import ThreadPoolExecutor
 E=[(0, '3774', 5.9),
 (1.2, '0350', 0.6),
-(3.13, '0393', 7.1),
-(4.93, '3769', 2.4),
+(3.13, '0393', 7.6),
+(4.73, '3769', 2.2),
 (7.5, '0391', 2.2),
 (9.8, '3774', 0.8),
 (11.1, '0394', 3.0),

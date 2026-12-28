@@ -12,7 +12,7 @@ T=[(.08,3.08,"चांदनी चौक में","WEDDING & FESTIVAL|SHOPPI
 (28.6,29.68,"Collection","GENTS WEAR",92),
 (29.74,30.38,"Gents wear","SHERWANI",92),
 (30.42,31.28,"Gents wear","INDO-WESTERN",88),
-(31.32,33.55,"Gents wear","KURTA",96),
+(31.32,32.47,"Gents wear","KURTA",96),
 (33.8,35.6,"Collection","LADIES WEAR",100),
 (36.4,40.8,"Ladies wear","LEHENGA",108),
 (42.15,44.45,"Fabrics","SAFARI SUIT",104),
