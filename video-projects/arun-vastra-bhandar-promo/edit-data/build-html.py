@@ -73,8 +73,7 @@ open(f"{P}/index.html","w").write(f'''<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="80.4" data-width="1080" data-height="1920">
       <video id="cut" data-start="0" data-duration="80.4" data-track-index="0" src="assets/cut.mp4" muted playsinline></video>
-      <audio id="voice" data-start="0" data-duration="78.72" data-track-index="8" src="assets/vo-clean.wav" data-volume="0.82"></audio>
-      <audio id="music" data-start="0" data-duration="80.4" data-track-index="9" src="assets/music-bed.wav" data-volume="1"></audio>{clips}
+      <audio id="voice" data-start="0" data-duration="78.72" data-track-index="8" src="assets/vo-clean.wav" data-volume="0.82"></audio>{clips}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
