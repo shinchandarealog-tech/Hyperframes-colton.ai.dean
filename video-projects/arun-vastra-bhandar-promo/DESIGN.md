@@ -8,3 +8,9 @@
 Rozha One (main, Devanagari + Latin), Poppins 600 (kicker)
 ## What NOT to do
 No text over faces, no text outside the Reels safe area (x 65-1015, y 270-1250), no transition effects (straight cuts), no other accent colours, no claims he does not say.
+
+## v4 (client reference received)
+- Tag: `#00301f -> #00231a`, only top-left + bottom-right corners rounded (44px), cream-to-gold Noto Serif Display 700 / Noto Serif Devanagari 700. Fixed low position, bottom edge y=1440 (user asked for lower than the usual y<=1250).
+- Behind-person text: gold gradient, dark green outline, repeated outlined rows; person cut-outs from `edit-data/matte.py`.
+- Song: client's pick, 125 BPM (0.48 s per beat). All cuts in `edit-data/build-cut-v4.py` are in beats.
+- Build order: build-vo -> build-cut-v4 -> matte -> mix -> build-html-v4 -> render.
