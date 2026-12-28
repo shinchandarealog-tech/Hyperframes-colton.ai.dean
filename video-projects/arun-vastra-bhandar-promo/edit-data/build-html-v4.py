@@ -12,20 +12,18 @@ T=[(.1,2.84,"WEDDING & FESTIVAL|SHOPPING?",70),(5.28,7.18,"ARUN VASTRA BHANDAR",
 (58.62,59.46,"FABRIC QUALITY",80),(63.36,65.7,"इतने अच्छे COLLECTIONS",66),(67.6,69.4,"WEDDING & FESTIVAL|SHOPPING",70),(69.6,71.9,"एक ही जगह पर",80),(73.0,76.28,"ARUN VASTRA BHANDAR",66)]
 # --- text behind the person: beat -> (lines, size, top y, end beat)
 # "*n" = the word repeated in n stacked rows (first solid, rest outlined)
-K={6:("जरूर~देखना",172,592,10),49:("FESTIVE|WEAR",212,400,55),93:("VIP~BOX",222,300,98),107:("SHERWANI*3",164,230,108),108:("INDO|WESTERN",176,240,110),110:("KURTA*3",262,230,114),
+K={6:("जरूर देखना",172,592,10),49:("FESTIVE|WEAR",212,400,55),93:("VIP BOX",222,300,98),107:("SHERWANI*3",164,230,108),108:("INDO|WESTERN",176,240,110),110:("KURTA*3",262,230,114),
 114:("SHERWANI*4",164,190,117),117:("INDO|WESTERN",176,220,120),120:("KURTA*3",262,190,122),124:("FITTING*3",215,215,126),137:("GENUINE|FABRIC",192,150,139)}
 def rows(t):
-    """lines of (word, is_green): gold and green take turns, "~" = two words on one line"""
-    L=[[t.split("*")[0]]]*int(t.split("*")[1]) if "*" in t else [l.split("~") for l in t.split("|")]
-    n=0;o=[]
-    for l in L: o.append([(w,(n+k)%2) for k,w in enumerate(l)]);n+=len(l)
-    return o
+    """lines of (text, outlined repeat row?)"""
+    if "*" in t: w,n=t.split("*");return [(w,k>0) for k in range(int(n))]
+    return [(l,False) for l in t.split("|")]
 FG=[6,49,93,107,108,110,112]+[114+i/2 if i%2 else 114+i//2 for i in range(16)]+[124,137]
 TR={10:"R",28:"L",49:"Z",77:"Z",85:"L",107:"Z",126:"Z",145:"R",93:"F",108:"F",110:"F",112:"F",137:"F",159:"F"}   # few moves only: the client found constant movement shaky
 BURN=[("film-burn-02",31,1.18,1.52,1),("red-light-leak",70,.47,1.1,1),("film-burn-01",105,.07,.92,1),("mix-film-burn",122,.3,.95,.9),("film-burn-01",154,.07,.92,1)]
 esc=lambda s:s.replace("&","&amp;")
 h=[];js=[]
-texts="".join(f'<div id="k{b}" class="clip kt" data-start="{q(b)}" data-duration="{round(q(e)-q(b),4)}" data-track-index="3" style="top:{y}px;font-size:{s}px"><div id="kk{b}">'+"".join("<p>"+"".join(f'<span{" class=g" if g else ""} data-t="{w}"><b>{w}</b></span>' for w,g in l)+"</p>" for l in rows(t))+'</div></div>' for b,(t,s,y,e) in K.items())
+texts="".join(f'<div id="k{b}" class="clip kt" data-start="{q(b)}" data-duration="{round(q(e)-q(b),4)}" data-track-index="3" style="top:{y}px;font-size:{s}px"><div id="kk{b}">'+"".join(f'<span{" class=o" if o else ""} data-t="{l}"><b>{l}</b></span>' for l,o in rows(t))+'</div></div>' for b,(t,s,y,e) in K.items())
 fg="".join(f'<video id="fg{str(b).replace(".","h")}" class="full" data-start="{q(b)}" data-duration="{round(q(nxt(b))-q(b),4)}" data-track-index="4" src="assets/fg/fg-{b}.webm" muted playsinline></video>' for b in FG)
 burn="".join(f'<video id="fx{i}" class="full scr" style="opacity:{o}" data-start="{round(q(b)-pk,3)}" data-duration="{d}" data-track-index="{5+i%2}" src="assets/{f}.mp4" muted playsinline></video>' for i,(f,b,pk,d,o) in enumerate(BURN))
 tags="".join(f'<div id="t{i}" class="clip tag" data-start="{a}" data-duration="{round(b-a,3)}" data-track-index="{7+i%2}"><div class="plate" id="p{i}" style="font-size:{s}px">{"".join(f"<span>{esc(l)}</span>" for l in t.split("|"))}</div></div>' for i,(a,b,t,s) in enumerate(T))
@@ -55,12 +53,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 46%,rgba(0,0,0,0) 62%,rgba(0,18,11,.42) 100%)}
 .kt{position:absolute;left:0;width:1080px;text-align:center;line-height:.93;letter-spacing:-.01em}
 .kt>div,.tag .plate{opacity:0}
-.kt span{position:relative;display:inline-block;white-space:nowrap}
-.kt span{filter:drop-shadow(0 3px 2px rgba(50,26,0,.75)) drop-shadow(0 8px 20px rgba(30,16,0,.6))}
-.kt span::before{content:attr(data-t);position:absolute;inset:0;padding:.06em 0;color:#c98a1e;-webkit-text-stroke:9px #c98a1e;paint-order:stroke}
-.kt b{position:relative;padding:.06em 0;background:linear-gradient(180deg,#ffe79a 14%,#f3c04a 42%,#d2911f 68%,#f0bf52 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kt .g::before{color:#f0c355;-webkit-text-stroke:11px #f0c355}.kt .g b{background:linear-gradient(180deg,#1c8a58 12%,#006a42 45%,#003d26 72%,#0a6b45 92%);-webkit-background-clip:text;background-clip:text}
-.kt span+span{margin-left:.24em}.kt p+p{margin-top:-.02em}
+.kt span{position:relative;display:block;white-space:nowrap}
+.kt span::before{content:attr(data-t);position:absolute;inset:0;color:#00281b;-webkit-text-stroke:20px #00281b;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.kt b{position:relative;padding:.06em 0;background:linear-gradient(180deg,#fff6cf 12%,#f3d98b 42%,#c8953a 72%,#f6e0a0 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kt .o::before{color:transparent;-webkit-text-stroke:5px #00281b;filter:none;opacity:.8}.kt .o b{background:none;color:rgba(214,170,84,.38)}
+.kt span+span{margin-top:-.02em}
 .tag{position:absolute;left:65px;width:950px;top:1240px;height:200px;display:flex;align-items:flex-end;justify-content:center}
 .plate{padding:.22em .62em .3em;line-height:1.16;text-align:center;white-space:nowrap;background:linear-gradient(180deg,#00301f,#00231a);border-radius:44px 0 44px 0;box-shadow:0 0 0 2px rgba(243,217,139,.5),0 16px 38px rgba(0,0,0,.42)}
 .plate span{display:block;letter-spacing:.015em;background:linear-gradient(180deg,#fff4c9 15%,#f0d47f 55%,#d9b257 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.7px #f0d47f}

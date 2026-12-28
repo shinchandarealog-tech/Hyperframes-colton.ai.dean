@@ -22,7 +22,7 @@ No text over faces, no text outside the Reels safe area (x 65-1015, y 270-1250),
 - Chorus: flash cuts on the person, a new pose every half beat, soft white flash on the beat.
 
 ## v6 (client feedback)
-- Behind-person words take turns: gold, then deep green with a gold rim (no plain gold-only text).
+- Behind-person text: gold letters with a dark green outline (the v4 look; confirmed by the client, final).
 - "जरूर देखना" shot must show the whole अरुण sign (clip 0394); text sits below the sign.
 - KURTA label goes on the host in a kurta (3927), not on another person. Seller swirling the lehenga (3936 @13.4, slow) at 0:37.
 - Louder: about -11 LUFS overall, song about 12 dB under the voice.
