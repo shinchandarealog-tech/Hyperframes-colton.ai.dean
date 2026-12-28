@@ -1,36 +1,36 @@
 import os
 # start, end, kicker, main, main font-size
-T=[(.12,3.34,"चांदनी चौक में","WEDDING & FESTIVAL|SHOPPING?",78),
-(3.46,5.36,"ये store","जरूर देखना!",104),
-(5.95,8.16,"Chandni Chowk का","ARUN VASTRA|BHANDAR",104),
-(10.18,12.05,"Shopping के लिए","इतनी लंबी लाइनें!",104),
-(12.32,14.5,"कई बार","घंटों का इंतज़ार",104),
-(15.0,17.9,"यहाँ की","भीड़ देखिए!",116),
-(20.7,22.1,"सालों का","TRUST",100),
-(23.1,25.28,"असली खासियत","COLLECTION",120),
-(26.98,30.95,"Collections","WEDDING & FESTIVE WEAR",64),
-(31.14,32.4,"Collection","GENTS WEAR",100),
-(32.45,33.34,"Gents wear","SHERWANI",100),
-(33.4,34.24,"Gents wear","INDO-WESTERN",92),
-(34.3,36.4,"Gents wear","KURTA",104),
-(36.86,38.8,"Collection","LADIES WEAR",116),
-(39.55,44.2,"Ladies wear","LEHENGA",136),
-(45.78,48.15,"Fabrics","SAFARI SUIT",116),
-(48.96,50.95,"Premium","VIP BOX",132),
-(51.44,54.45,"Packaging","CLASSY & PREMIUM",84),
-(55.75,56.46,"Try-on","SHERWANI",100),
-(56.5,57.56,"Try-on","INDO-WESTERN",92),
-(57.6,59.45,"Try-on","KURTA",104),
-(59.7,60.83,"शानदार","FABRIC QUALITY",92),
-(60.87,64.15,"शानदार","FITTING",100),
-(66.55,68.1,"Fabric भी","काफी GENUINE",96),
-(69.3,71.05,"आपकी","WEDDING & FESTIVAL|SHOPPING",78),
-(71.3,75.0,"एक ही जगह पर","अलग-अलग|COLLECTIONS",92),
-(75.3,80.4,"जरूर visit कीजिए","ARUN VASTRA BHANDAR",70)]
+T=[(.08,3.08,"चांदनी चौक में","WEDDING & FESTIVAL|SHOPPING?",78),
+(3.2,4.88,"ये store","जरूर देखना!",96),
+(5.45,7.45,"Chandni Chowk का","ARUN VASTRA|BHANDAR",104),
+(9.36,11.0,"Shopping के लिए","इतनी लंबी लाइनें!",104),
+(11.2,13.4,"कई बार","घंटों का इंतज़ार",104),
+(13.88,16.6,"यहाँ की","भीड़ देखिए!",108),
+(18.55,20.4,"सालों का","TRUST",96),
+(21.25,23.4,"असली खासियत","COLLECTION",112),
+(24.85,28.42,"Collections","WEDDING & FESTIVE WEAR",64),
+(28.6,29.68,"Collection","GENTS WEAR",92),
+(29.74,30.38,"Gents wear","SHERWANI",92),
+(30.42,31.28,"Gents wear","INDO-WESTERN",88),
+(31.32,33.55,"Gents wear","KURTA",96),
+(33.8,35.6,"Collection","LADIES WEAR",100),
+(36.4,40.8,"Ladies wear","LEHENGA",108),
+(42.15,44.45,"Fabrics","SAFARI SUIT",104),
+(45.15,46.98,"Premium","VIP BOX",108),
+(47.4,50.15,"Packaging","CLASSY & PREMIUM",70),
+(51.25,51.92,"Try-on","SHERWANI",84),
+(51.96,52.86,"Try-on","INDO-WESTERN",84),
+(52.92,54.65,"Try-on","KURTA",84),
+(54.86,55.76,"शानदार","FABRIC QUALITY",88),
+(55.82,56.76,"शानदार","FITTING",92),
+(61.72,62.82,"Fabric भी","काफी GENUINE",92),
+(63.75,65.38,"आपकी","WEDDING & FESTIVAL|SHOPPING",74),
+(66.42,67.76,"एक ही जगह पर","अलग-अलग|COLLECTIONS",84),
+(69.2,74.0,"जरूर visit कीजिए","ARUN VASTRA BHANDAR",70)]
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 c='<svg class="c {0}" viewBox="0 0 40 40"><path d="M2 38V14Q14 14 14 2H38" /><circle cx="20" cy="20" r="3.4"/></svg>'
 clips="".join(f'''
-      <div id="t{i}" class="clip tag{" top" if a==34.3 or 36.8<=a<=53 else ""}" data-start="{a}" data-duration="{round(b-a,3)}" data-track-index="{2+i%2}">
+      <div id="t{i}" class="clip tag{" top" if 28.5<=a<=55 else ""}" data-start="{a}" data-duration="{round(b-a,3)}" data-track-index="{2+i%2}">
         <div class="plate" id="p{i}">{"".join(c.format(k) for k in ("tl","tr","bl","br"))}
           <div class="k"><i></i><span>{k}</span><i></i></div>
           <div class="m" style="font-size:{s}px">{"".join(f"<span>{q}</span>" for q in m.replace("&","&amp;").split("|"))}</div>{'<div class="s">Chandni Chowk, Delhi</div>' if i==len(T)-1 else ''}
@@ -57,7 +57,7 @@ open(f"{P}/index.html","w").write(f'''<!doctype html>
       /* one fixed text zone, bottom edge at y=1250 (Reels safe area) */
       .tag {{ position: absolute; left: 65px; width: 950px; top: 850px; height: 400px; display: flex; align-items: flex-end; justify-content: center; }}
       /* product section (lehenga, boxes): text sits on the empty ceiling so the product stays visible */
-      .tag.top {{ top: 285px; align-items: flex-start; }}
+      .tag.top {{ top: 272px; align-items: flex-start; }}
       .plate {{ position: relative; max-width: 950px; padding: 26px 58px 28px; text-align: center; background: linear-gradient(160deg, #0f5a38 0%, #0b4a2e 35%, #052617 100%); border: 3px solid #e9c46a; border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.45), inset 0 0 0 7px #083a24, inset 0 0 0 9px rgba(233,196,106,.55); }}
       .k {{ display: flex; align-items: center; justify-content: center; gap: 16px; font: 600 38px/1.35 "Poppins", sans-serif; color: #fff6dc; white-space: nowrap; }}
       .k i {{ width: 44px; height: 2px; background: #e9c46a; }}
@@ -71,14 +71,14 @@ open(f"{P}/index.html","w").write(f'''<!doctype html>
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="80.4" data-width="1080" data-height="1920">
-      <video id="cut" data-start="0" data-duration="80.4" data-track-index="0" src="assets/cut.mp4" muted playsinline></video>
-      <audio id="voice" data-start="0" data-duration="78.72" data-track-index="8" src="assets/vo-clean.wav" data-volume="0.82"></audio>{clips}
+    <div id="root" data-composition-id="main" data-start="0" data-duration="74.0" data-width="1080" data-height="1920">
+      <video id="cut" data-start="0" data-duration="74.0" data-track-index="0" src="assets/cut.mp4" muted playsinline></video>
+      <audio id="voice" data-start="0" data-duration="72.36" data-track-index="8" src="assets/vo-clean.wav" data-volume="0.84"></audio>{clips}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});{tl}
-      tl.set({{}}, {{}}, 80.4);
+      tl.set({{}}, {{}}, 74);
       window.__timelines["main"] = tl;
     </script>
   </body>

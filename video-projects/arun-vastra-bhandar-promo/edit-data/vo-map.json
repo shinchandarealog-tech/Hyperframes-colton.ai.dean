@@ -2,121 +2,121 @@
 {
 "id": "hook",
 "src": 3.1,
-"start": 0.12,
-"end": 3.3
+"start": 0.076,
+"end": 3.095
 },
 {
 "id": "hook2",
 "src": 6.63,
-"start": 3.42,
-"end": 5.25
+"start": 3.162,
+"end": 4.857
 },
 {
 "id": "name",
 "src": 8.99,
-"start": 5.51,
-"end": 8.08
+"start": 5.0,
+"end": 7.438
 },
 {
 "id": "queue",
 "src": 13.0,
-"start": 8.28,
-"end": 14.47
+"start": 7.552,
+"end": 13.429
 },
 {
 "id": "crowd",
 "src": 19.68,
-"start": 14.73,
-"end": 17.89
+"start": 13.581,
+"end": 16.59
 },
 {
 "id": "trust",
 "src": 23.32,
-"start": 18.03,
-"end": 22.03
+"start": 16.657,
+"end": 20.371
 },
 {
 "id": "collection",
 "src": 46.05,
-"start": 22.37,
-"end": 27.04
+"start": 20.543,
+"end": 24.752
 },
 {
 "id": "explore",
 "src": 51.1,
-"start": 27.16,
-"end": 30.92
+"start": 24.819,
+"end": 28.4
 },
 {
 "id": "gents",
 "src": 62.17,
-"start": 31.18,
-"end": 36.41
+"start": 28.552,
+"end": 33.514
 },
 {
 "id": "ladies",
 "src": 67.9,
-"start": 36.67,
-"end": 40.82
+"start": 33.667,
+"end": 37.619
 },
 {
 "id": "ladies2",
 "src": 78.845,
-"start": 40.82,
-"end": 44.275
+"start": 37.619,
+"end": 40.876
 },
 {
 "id": "safari",
 "src": 85.03,
-"start": 44.575,
-"end": 48.195
+"start": 41.048,
+"end": 44.495
 },
 {
 "id": "vip",
 "src": 89.08,
-"start": 48.335,
-"end": 50.885
+"start": 44.571,
+"end": 46.971
 },
 {
 "id": "pack",
 "src": 92.26,
-"start": 51.145,
-"end": 54.455
+"start": 47.105,
+"end": 50.152
 },
 {
 "id": "try",
 "src": 96.64,
-"start": 54.775,
-"end": 55.665
+"start": 50.324,
+"end": 51.171
 },
 {
 "id": "try2",
 "src": 97.83,
-"start": 55.735,
-"end": 59.405
+"start": 51.219,
+"end": 54.695
 },
 {
 "id": "fabric",
 "src": 103.97,
-"start": 59.685,
-"end": 64.155
+"start": 54.848,
+"end": 59.076
 },
 {
 "id": "genuine",
 "src": 109.72,
-"start": 64.335,
-"end": 68.045
+"start": 59.171,
+"end": 62.705
 },
 {
 "id": "cta",
 "src": 133.86,
-"start": 68.385,
-"end": 76.635
+"start": 62.876,
+"end": 70.486
 },
 {
 "id": "cta2",
 "src": 142.5,
-"start": 76.775,
-"end": 78.715
+"start": 70.552,
+"end": 72.362
 }
 ]
