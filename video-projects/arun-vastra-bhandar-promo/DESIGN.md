@@ -14,3 +14,9 @@ No text over faces, no text outside the Reels safe area (x 65-1015, y 270-1250),
 - Behind-person text: gold gradient, dark green outline, repeated outlined rows; person cut-outs from `edit-data/matte.py`.
 - Song: client's pick, 125 BPM (0.48 s per beat). All cuts in `edit-data/build-cut-v4.py` are in beats.
 - Build order: build-vo -> build-cut-v4 -> matte -> mix -> build-html-v4 -> render.
+
+## v5 (client feedback)
+- No beat pulse, no punch-ins; only a slow in/out zoom per shot. Moving transitions on 8 cuts only, the rest are plain cuts on the beat.
+- Behind-person text is gold only (no green outline). Footage background never changes colour.
+- Song: one unbroken sung take from 151.20 s, low and steady under the voice (~15 dB under), up only for the chorus (54.72 s) and the logo.
+- Chorus: flash cuts on the person, a new pose every half beat, soft white flash on the beat.

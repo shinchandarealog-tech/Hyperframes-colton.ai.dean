@@ -9,21 +9,16 @@ def put(y,x,t,g=1,fi=.004,fo=.02):
     i=int(round(t*SR));
     if i<0:x=x[-i:];i=0
     n=min(len(x),len(y)-i);y[i:i+n]+=x[:n]*g
-# --- song: instrumental passages under the voice, chorus at the drop and the outro. (video t0, t1, song t)  song beat = odd multiple offset of 0.48
-s=rd(song);M=np.zeros((N,2),np.float32)
-for a,b,q in ((0,14.4,123.36),(14.4,28.8,237.6),(28.8,43.2,123.36),(43.2,54.72,237.6),(54.72,58.56,205.92),(58.56,72.96,123.36),(72.96,76.32,237.6),(76.32,END,205.92)):
-    pre=.24 if q==205.92 else .02
-    put(M,s[int((q-pre)*SR):int((q+b-a+.02)*SR)],a-pre,1,.2 if pre>.1 else .02,.02)
+# --- song: ONE continuous sung take, no edits. 151.20 -> 229.92 puts the "udi udi jaye" chorus (205.92) exactly on the drop (54.72)
+s=rd(song);M=s[int(151.2*SR):int(151.2*SR)+N].copy();a=int(.05*SR);M[:a]*=np.linspace(0,1,a)[:,None]
 # --- voice: split after "...try करके देखे" so the chorus can hit for 8 beats
 v=rd(vo,1);k=int(54.745*SR);V=np.zeros((N,1),np.float32);put(V,v[:k],0);put(V,v[k:],54.745+3.84)
-# ducking from voice envelope
-h=480;e=np.array([np.sqrt((V[i:i+h]**2).mean()) for i in range(0,N,h)]);on=(e>db(-38)).astype(float)
-g=np.zeros(len(on));c=0.
-for i,x in enumerate(np.maximum.reduce([np.roll(on,-j) for j in range(0,9)])): c+=(x-c)*(.22 if x>c else .045);g[i]=c
-duck=np.interp(np.arange(N),np.arange(len(g))*h,g)[:,None]
-eq=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(SR),"-ac","2","-i","-","-af","equalizer=f=2200:t=q:w=0.8:g=-5","-f","f32le","-"],input=M.tobytes(),capture_output=True,check=True).stdout,np.float32).reshape(-1,2)[:N]
-M=(M*db(-3.2)*(1-duck)+eq*db(-14.5)*duck).astype(np.float32)   # room for the voice: dip its presence band too
-f=int(.5*SR);M[-f:]*=np.linspace(1,0,f)[:,None]**1.2
+# level: steady and low while anyone is talking, one slow swell at the chorus and one at the logo (no pumping between words)
+kf=[(0,-18),(54.05,-18),(54.72,-4.5),(58.0,-4.5),(58.62,-18),(75.9,-18),(76.5,-6),(END,-6)]
+t=np.arange(N)/SR;d=np.interp(t,*zip(*kf));w=np.interp(d,[-18,-4.5],[1,0])[:,None]
+eq=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(SR),"-ac","2","-i","-","-af","equalizer=f=2200:t=q:w=0.7:g=-6,highpass=f=70","-f","f32le","-"],input=M.tobytes(),capture_output=True,check=True).stdout,np.float32).reshape(-1,2)[:N]
+M=((M*(1-w)+eq*w)*db(d)[:,None]).astype(np.float32)   # presence dip leaves room for the words
+f=int(1.1*SR);M[-f:]*=np.linspace(1,0,f)[:,None]**1.2
 # --- sfx, placed by their loudest point. (file, peak s, beat, gain dB, max len)
 X=np.zeros((N,2),np.float32);K=A+"/sfx/kit/transitions/";W=A+"/sfx/transitions/"
 import json,os
