@@ -2,7 +2,7 @@
 import os,sys,importlib.util
 D=os.path.dirname(os.path.abspath(__file__));P=os.path.dirname(D)
 sp=importlib.util.spec_from_file_location("c",D+"/build-cut-v4.py");C=importlib.util.module_from_spec(sp);sp.loader.exec_module(C)
-B,END=C.B,C.ENDB*C.B; q=lambda b:round(round(b*B*30)/30,4)      # beat -> exact frame time
+B,END=C.B,C.ENDB*C.B; q=lambda b:int(round(b*B*30)/30*1e4)/1e4      # beat -> frame time, rounded DOWN so a cut-out never starts a frame late
 bs=[e[0] for e in C.E]+[C.ENDB]; nxt=lambda b:bs[bs.index(b)+1]
 # --- client tag: (start, end, text, size); | = line break
 T=[(.1,2.84,"WEDDING & FESTIVAL|SHOPPING?",70),(5.28,7.18,"ARUN VASTRA BHANDAR",66),(9.36,10.54,"इतनी लंबी लाइनें!",80),(11.2,13.4,"घंटों का इंतज़ार",80),
