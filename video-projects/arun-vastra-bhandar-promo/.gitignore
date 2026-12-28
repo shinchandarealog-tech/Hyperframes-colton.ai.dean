@@ -1,0 +1,4 @@
+# client media stays out of the public repo; rebuild with edit-data/*.py
+assets/cut.mp4
+assets/vo-clean.wav
+assets/music-bed.wav
