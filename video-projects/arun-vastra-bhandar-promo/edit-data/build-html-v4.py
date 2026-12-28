@@ -13,13 +13,13 @@ T=[(.1,2.84,"WEDDING & FESTIVAL|SHOPPING?",70),(5.28,7.18,"ARUN VASTRA BHANDAR",
 # --- text behind the person: beat -> (lines, size, top y, end beat)
 # "*n" = the word repeated in n stacked rows (first solid, rest outlined)
 K={6:("जरूर देखना",172,592,10),49:("FESTIVE|WEAR",212,400,55),93:("VIP BOX",222,300,98),107:("SHERWANI*3",164,230,108),108:("INDO|WESTERN",176,240,110),110:("KURTA*3",262,230,114),
-114:("SHERWANI*4",164,190,117),117:("INDO|WESTERN",176,220,120),120:("KURTA*3",262,190,122),124:("FITTING*3",215,215,126),137:("GENUINE|FABRIC",192,150,139)}
+114:("SHERWANI*4",164,190,117),117:("INDO|WESTERN",176,220,120),120:("KURTA*3",262,190,122),124:("FITTING*3",215,215,130),137:("GENUINE|FABRIC",192,150,139)}
 def rows(t):
     """lines of (text, outlined repeat row?)"""
     if "*" in t: w,n=t.split("*");return [(w,k>0) for k in range(int(n))]
     return [(l,False) for l in t.split("|")]
 FG=[6,49,93,107,108,110,112]+[114+i/2 if i%2 else 114+i//2 for i in range(16)]+[124,137]
-TR={10:"R",28:"L",49:"Z",77:"Z",85:"L",107:"Z",126:"Z",145:"R",93:"F",108:"F",110:"F",112:"F",137:"F",159:"F"}   # few moves only: the client found constant movement shaky
+TR={10:"R",28:"L",49:"Z",77:"Z",85:"L",107:"Z",145:"R",93:"F",108:"F",110:"F",112:"F",137:"F",159:"F"}   # few moves only: the client found constant movement shaky
 BURN=[("film-burn-02",31,1.18,1.52,1),("red-light-leak",70,.47,1.1,1),("film-burn-01",105,.07,.92,1),("mix-film-burn",122,.3,.95,.9),("film-burn-01",154,.07,.92,1)]
 esc=lambda s:s.replace("&","&amp;")
 h=[];js=[]
@@ -35,7 +35,7 @@ for b in range(114,122): js.append(f'flash({q(b)},{.85 if b in (114,117,120) els
 # slow zoom on every shot, in / out in turn (footage + cut-out together, text stays still)
 for n,b in enumerate(bs[:-1]):
     a,e=q(b),q(nxt(b)); z=round(1+min(.12,max(.05,.055*(e-a))),3) if e-a>.3 else 1.03
-    f,t=(1,z) if n%2==0 else (z,1)
+    f,t=(1,z) if n%2==0 and b!=124 else (z,1)   # 124: he walks up to the camera, so ease out
     js.append(f'zoom({a},{round(e-a,4)},{f},{t});')
 OUT=q(159)
 open(P+"/index.html","w").write('''<!doctype html>
