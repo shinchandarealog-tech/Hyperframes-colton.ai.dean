@@ -1,36 +1,36 @@
 import os
 # start, end, kicker, main, main font-size
 T=[(.12,3.34,"चांदनी चौक में","WEDDING & FESTIVAL|SHOPPING?",78),
-(3.46,5.36,"ये store","जरूर देखना!",120),
+(3.46,5.36,"ये store","जरूर देखना!",104),
 (5.95,8.16,"Chandni Chowk का","ARUN VASTRA|BHANDAR",104),
 (10.18,12.05,"Shopping के लिए","इतनी लंबी लाइनें!",104),
 (12.32,14.5,"कई बार","घंटों का इंतज़ार",104),
 (15.0,17.9,"यहाँ की","भीड़ देखिए!",116),
-(20.7,22.1,"सालों का","TRUST",132),
-(23.1,25.4,"असली खासियत","COLLECTION",120),
+(20.7,22.1,"सालों का","TRUST",100),
+(23.1,25.28,"असली खासियत","COLLECTION",120),
 (26.98,30.95,"Collections","WEDDING & FESTIVE WEAR",64),
-(31.14,32.4,"Collection","GENTS WEAR",116),
-(32.45,33.34,"Gents wear","SHERWANI",128),
-(33.4,34.24,"Gents wear","INDO-WESTERN",108),
-(34.3,36.4,"Gents wear","KURTA",136),
+(31.14,32.4,"Collection","GENTS WEAR",100),
+(32.45,33.34,"Gents wear","SHERWANI",100),
+(33.4,34.24,"Gents wear","INDO-WESTERN",92),
+(34.3,36.4,"Gents wear","KURTA",104),
 (36.86,38.8,"Collection","LADIES WEAR",116),
 (39.55,44.2,"Ladies wear","LEHENGA",136),
 (45.78,48.15,"Fabrics","SAFARI SUIT",116),
 (48.96,50.95,"Premium","VIP BOX",132),
 (51.44,54.45,"Packaging","CLASSY & PREMIUM",84),
-(55.75,56.46,"Try-on","SHERWANI",128),
-(56.5,57.56,"Try-on","INDO-WESTERN",108),
-(57.6,59.45,"Try-on","KURTA",136),
-(59.7,60.75,"शानदार","FABRIC QUALITY",108),
-(60.85,64.15,"शानदार","FITTING",132),
-(66.1,68.1,"Fabric भी","काफी GENUINE",112),
+(55.75,56.46,"Try-on","SHERWANI",100),
+(56.5,57.56,"Try-on","INDO-WESTERN",92),
+(57.6,59.45,"Try-on","KURTA",104),
+(59.7,60.83,"शानदार","FABRIC QUALITY",92),
+(60.87,64.15,"शानदार","FITTING",100),
+(66.55,68.1,"Fabric भी","काफी GENUINE",96),
 (69.3,71.05,"आपकी","WEDDING & FESTIVAL|SHOPPING",78),
 (71.3,75.0,"एक ही जगह पर","अलग-अलग|COLLECTIONS",92),
-(75.3,80.4,"जरूर visit कीजिए","ARUN VASTRA|BHANDAR",104)]
+(75.3,80.4,"जरूर visit कीजिए","ARUN VASTRA BHANDAR",70)]
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 c='<svg class="c {0}" viewBox="0 0 40 40"><path d="M2 38V14Q14 14 14 2H38" /><circle cx="20" cy="20" r="3.4"/></svg>'
 clips="".join(f'''
-      <div id="t{i}" class="clip tag{" top" if 36.8<=a<=53 else ""}" data-start="{a}" data-duration="{round(b-a,3)}" data-track-index="{2+i%2}">
+      <div id="t{i}" class="clip tag{" top" if a==34.3 or 36.8<=a<=53 else ""}" data-start="{a}" data-duration="{round(b-a,3)}" data-track-index="{2+i%2}">
         <div class="plate" id="p{i}">{"".join(c.format(k) for k in ("tl","tr","bl","br"))}
           <div class="k"><i></i><span>{k}</span><i></i></div>
           <div class="m" style="font-size:{s}px">{"".join(f"<span>{q}</span>" for q in m.replace("&","&amp;").split("|"))}</div>{'<div class="s">Chandni Chowk, Delhi</div>' if i==len(T)-1 else ''}
@@ -73,7 +73,7 @@ open(f"{P}/index.html","w").write(f'''<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="80.4" data-width="1080" data-height="1920">
       <video id="cut" data-start="0" data-duration="80.4" data-track-index="0" src="assets/cut.mp4" muted playsinline></video>
-      <audio id="voice" data-start="0" data-duration="78.72" data-track-index="8" src="assets/vo-clean.wav" data-volume="1"></audio>
+      <audio id="voice" data-start="0" data-duration="78.72" data-track-index="8" src="assets/vo-clean.wav" data-volume="0.82"></audio>
       <audio id="music" data-start="0" data-duration="80.4" data-track-index="9" src="assets/music-bed.wav" data-volume="1"></audio>{clips}
     </div>
     <script>
