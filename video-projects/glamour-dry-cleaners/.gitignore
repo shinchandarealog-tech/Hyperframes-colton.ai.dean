@@ -1,0 +1,4 @@
+renders/
+.hyperframes/
+# client footage: rebuild with edit-data/build_base.py
+assets/base.mp4
