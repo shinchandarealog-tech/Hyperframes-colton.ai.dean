@@ -34,7 +34,12 @@ html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
   <video id="burn2" class="full burn" src="assets/red-light-leak.mp4" muted playsinline data-start="12.66" data-duration="1.08" data-track-index="1"></video>
   <video id="burn3" class="full burn" src="assets/film-burn-02-short.mp4" muted playsinline data-start="25.3" data-duration="0.54" data-track-index="1"></video>
   <video id="burn4" class="full burn" src="assets/film-burn-01.mp4" muted playsinline data-start="44.333" data-duration="0.9" data-track-index="1"></video>
+  <video id="burn5" class="full burn" src="assets/lite-burn.mp4" muted playsinline data-start="9.93" data-duration="0.74" data-track-index="1"></video>
+  <video id="burn6" class="full burn" src="assets/film-burn-02-short.mp4" muted playsinline data-start="17.0" data-duration="0.54" data-track-index="1"></video>
+  <video id="burn7" class="full burn" src="assets/film-burn-01.mp4" muted playsinline data-start="28.033" data-duration="0.9" data-track-index="1"></video>
+  <video id="burn8" class="full burn" src="assets/red-light-leak.mp4" muted playsinline data-start="40.997" data-duration="1.08" data-track-index="1"></video>
   <!-- white flashes -->
+  <div id="flash4" class="clip flash" data-start="19.3" data-duration="0.5" data-track-index="2"></div>
   <div id="flash1" class="clip flash" data-start="8.2" data-duration="0.5" data-track-index="2"></div>
   <div id="flash2" class="clip flash" data-start="22.1" data-duration="0.5" data-track-index="2"></div>
   <div id="flash3" class="clip flash" data-start="35.8" data-duration="0.5" data-track-index="2"></div>
@@ -64,7 +69,7 @@ html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
 <script>
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
-[["#flash1",8.333],["#flash2",22.233],["#flash3",35.933]].forEach(([s,c])=>{
+[["#flash1",8.333],["#flash2",22.233],["#flash3",35.933],["#flash4",19.433]].forEach(([s,c])=>{
   tl.fromTo(s,{opacity:0},{opacity:.95,duration:.1,ease:"power2.in"},c-.1).to(s,{opacity:0,duration:.33,ease:"power2.out"},c+.034);
 });
 [["#address-c",28.95],["#phone-c",35.98],["#web-c",41.46],["#outro-c",44.55]].forEach(([s,t])=>
