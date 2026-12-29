@@ -33,3 +33,4 @@ No text over faces, no text outside the Reels safe area (x 65-1015, y 270-1250),
 - Chorus = client's own photos (`edit-data/photos.py`): a print lands on a pile with each camera click, 3 per outfit.
 - 13 transitions, each tied to the story. Camera moves (whip, zoom-through, spin) are baked by `edit-data/fx.py`: never a shake inside a shot.
 - Build order: build-cut-v4 -> matte -> photos -> fx -> mix -> build-html-v4 -> render.
+- Never place a tween before 0 s: GSAP then shifts the whole timeline (caused a blank frame at some cuts).

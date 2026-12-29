@@ -13,7 +13,7 @@ T=[(.1,2.84,"WEDDING & FESTIVAL|SHOPPING?",76),(5.28,7.18,"ARUN VASTRA|BHANDAR",
 # --- text behind the person: beat -> (lines, size, top y, end beat)
 # "*n" = the word repeated in n stacked rows (first solid, rest outlined)
 K={6:("जरूर देखना",172,592,10),29:("भीड़|देखिए!",240,170,31),39:("सालों का|TRUST",226,190,42),59.5:("GENTS|WEAR",240,230,62),77:("LEHENGA*2",182,200,80),98:("PREMIUM|PACKAGING",152,170,105),49:("FESTIVE|WEAR",212,400,55),93:("VIP BOX",222,300,98),107:("SHERWANI*3",164,230,108),108:("INDO|WESTERN",176,240,110),110:("KURTA*3",262,230,114),
-114:("SHERWANI",168,240,117),117:("INDO-WESTERN",116,274,120),120:("KURTA",250,180,122),124:("FITTING*3",215,215,130),137:("GENUINE|FABRIC",192,150,139)}
+114:("SHERWANI",168,186,117),117:("INDO-WESTERN",116,226,120),120:("KURTA",220,146,122),124:("FITTING*3",215,215,130),137:("GENUINE|FABRIC",192,150,139)}
 def rows(t):
     """lines of (text, outlined repeat row?)"""
     if "*" in t: w,n=t.split("*");return [(w,k>0) for k in range(int(n))]
@@ -77,7 +77,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .pr .pic{position:absolute;left:40px;top:300px;width:860px;height:1180px;outline:22px solid #fffaf0;box-shadow:0 0 0 25px #c8953a,0 40px 80px 20px rgba(0,0,0,.5)}
 .pr .cut{position:absolute;left:0;top:0;width:940px;height:1500px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 #vf i{position:absolute;width:90px;height:90px;border:6px solid #fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-#vf i:nth-child(1){left:44px;top:120px;border-right:0;border-bottom:0}#vf i:nth-child(2){right:44px;top:120px;border-left:0;border-bottom:0}
+#vf i:nth-child(1){left:44px;top:70px;border-right:0;border-bottom:0}#vf i:nth-child(2){right:44px;top:70px;border-left:0;border-bottom:0}
 #vf i:nth-child(3){left:44px;top:1690px;border-right:0;border-top:0}#vf i:nth-child(4){right:44px;top:1690px;border-left:0;border-top:0}
 #flash{position:absolute;inset:0;background:#fff6da;opacity:0}
 #out{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 42%,rgba(0,64,40,.80),rgba(0,22,14,.95));display:flex;flex-direction:column;align-items:center;padding-top:380px}
@@ -95,14 +95,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 </div>
 <script>
 window.__timelines=window.__timelines||{{}};
-const tl=gsap.timeline({{paused:true}}),E=.004,NR={{immediateRender:false}};'''+'''
-const ft=(s,a,b,t)=>tl.fromTo(s,a,{...b,...NR},t);
+const tl=gsap.timeline({{paused:true}}),E=.004,NR={{immediateRender:false,lazy:false}};'''+'''
+const ft=(s,a,b,t)=>tl.fromTo(s,a,{...b,...NR},Math.max(0,t));   // never negative: GSAP would shift the whole timeline
 function flash(t,o,d){ft("#flash",{opacity:o},{opacity:0,duration:d,ease:"power2.out"},t-E);}
 function tr(k,t,o){flash(t,o,.22);}
 function zoom(t,d,a,b){ft(".zm",{scale:a},{scale:b,duration:d,ease:"none"},t-E);}
 function ktext(b,t,e){ft("#kk"+b,{opacity:0,y:60,scale:.82},{opacity:1,y:0,scale:1,duration:Math.min(.36,(e-t)*.5),ease:"back.out(1.6)"},t-E);}
-function photo(i,t,d,r){ft("#pr"+i,{opacity:1,scale:1.16,rotation:r*2.2,y:40},{scale:1,rotation:r,y:0,duration:.2,ease:"power3.out"},t-E);tl.to("#pr"+i,{scale:1.035,duration:d-.2,ease:"none"},t+.2);}
-function tag(i,a,b){const s=b-a<1.2;ft("#p"+i,{opacity:1,scale:.6,y:36},{scale:1,y:0,duration:s?.2:.34,ease:"back.out(1.9)"},a);
+function photo(i,t,d,r){ft("#pr"+i,{opacity:1,scale:1.16,rotation:r*2.2,y:40},{opacity:1,scale:1,rotation:r,y:0,duration:.2,ease:"power3.out"},t-E);tl.to("#pr"+i,{scale:1.035,duration:d-.2,ease:"none"},t+.2);}
+function tag(i,a,b){const s=b-a<1.2;ft("#p"+i,{opacity:1,scale:.6,y:36},{opacity:1,scale:1,y:0,duration:s?.2:.34,ease:"back.out(1.9)"},a);
   if(b-a>1.2)tl.to("#p"+i,{opacity:0,y:18,duration:.12,ease:"power2.in"},b-.13);}
 '''+"\n".join(js)+f'''
 ft("#logo",{{scale:.55,opacity:0,rotation:-8}},{{scale:1,opacity:1,rotation:0,duration:.48,ease:"back.out(1.7)"}},{OUT});
