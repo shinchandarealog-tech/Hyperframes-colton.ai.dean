@@ -2,7 +2,7 @@
 import os,sys,importlib.util
 D=os.path.dirname(os.path.abspath(__file__));P=os.path.dirname(D)
 sp=importlib.util.spec_from_file_location("c",D+"/build-cut-v4.py");C=importlib.util.module_from_spec(sp);sp.loader.exec_module(C)
-B,END=C.B,C.ENDB*C.B; q=lambda b:int(round(b*B*30)/30*1e4)/1e4      # beat -> frame time, rounded DOWN so a cut-out never starts a frame late
+B,END=C.B,161*C.B; q=lambda b:int(round(b*B*30)/30*1e4)/1e4      # beat -> frame time, rounded DOWN so a cut-out never starts a frame late
 bs=[e[0] for e in C.E]+[C.ENDB]; nxt=lambda b:bs[bs.index(b)+1]
 # --- client tag: (start, end, text, size); | = line break
 T=[(.1,2.84,"WEDDING & FESTIVAL|SHOPPING?",76),(5.28,7.18,"ARUN VASTRA|BHANDAR",92),(9.36,10.54,"इतनी लंबी लाइनें!",108),(11.2,13.4,"घंटों का इंतज़ार",108),
@@ -22,7 +22,7 @@ FG=[6,28,37,49,59,77,93,98,107,108,110,112,124,137]
 # client photos on the chorus: beat -> photo id; a new print lands on the pile with every camera click
 PH=[(114,"3842"),(115,"0360"),(116,"3835"),(117,"3885"),(118,"3866"),(119,"3884"),(120,"3906"),(120.5,"3914"),(121,"3899")]
 grp=lambda b:next(e for e in (117,120,122) if b<e)
-TR={93:"F",107:"F",108:"F",110:"F",159:"F"}   # camera-move transitions are baked in by fx.py
+TR={93:"F",107:"F",108:"F",110:"F"}   # camera-move transitions are baked in by fx.py
 BURN=[("film-burn-02",31,1.18,1.52,1),("red-light-leak",70,.47,1.1,1),("film-burn-01",105,.07,.92,1),("mix-film-burn",122,.3,.95,.9),("film-burn-01",154,.07,.92,1)]
 I=lambda b:str(b).replace(".","h")
 esc=lambda s:s.replace("&","&amp;")
@@ -45,10 +45,9 @@ for i in range(len(PH)-1):
 view=f'<div id="vf" class="clip" data-start="{q(114)}" data-duration="{round(q(122)-q(114),4)}" data-track-index="15"><i></i><i></i><i></i><i></i></div>'
 # slow zoom on every shot, in / out in turn (footage + cut-out together, text stays still)
 for n,b in enumerate(bs[:-1]):
-    a,e=q(b),q(nxt(b)); z=round(1+min(.12,max(.05,.055*(e-a))),3) if e-a>.3 else 1.03
+    a,e=q(b),min(q(nxt(b)),q(161)); z=round(1+min(.12,max(.05,.055*(e-a))),3) if e-a>.3 else 1.03
     f,t=(1,z) if n%2==0 and b!=124 else (z,1)   # 124: he walks up to the camera, so ease out
     js.append(f'zoom({a},{round(e-a,4)},{f},{t});')
-OUT=q(159)
 open(P+"/index.html","w").write('''<!doctype html>
 <html lang="hi" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="assets/gsap.min.js"></script>
@@ -80,16 +79,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #vf i:nth-child(1){left:44px;top:70px;border-right:0;border-bottom:0}#vf i:nth-child(2){right:44px;top:70px;border-left:0;border-bottom:0}
 #vf i:nth-child(3){left:44px;top:1690px;border-right:0;border-top:0}#vf i:nth-child(4){right:44px;top:1690px;border-left:0;border-top:0}
 #flash{position:absolute;inset:0;background:#fff6da;opacity:0}
-#out{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 42%,rgba(0,64,40,.80),rgba(0,22,14,.95));display:flex;flex-direction:column;align-items:center;padding-top:380px}
-#logo{width:760px;height:760px;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6))}
-#out .plate{font-size:62px;margin-top:64px}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="'''+f"{END:.2f}"+'''" data-width="1080" data-height="1920">
 <div id="A"><div class="zm"><video id="cut" class="full" data-start="0" data-duration="'''+f"{END:.2f}"+'''" data-track-index="0" src="assets/cut-fx.mp4" muted playsinline></video></div>
 '''+shot+texts+prints+'<div class="zm">'+fg+'''</div></div>
 <div class="vig"></div>
 '''+view+burn+tags+f'''
-<div id="out" class="clip" data-start="{OUT}" data-duration="{round(END-OUT,4)}" data-track-index="9"><img id="logo" src="assets/logo.png" alt="Arun Vastra Bhandar" /><div class="plate" id="op"><span>CHANDNI CHOWK, DELHI</span></div></div>
 <div id="flash"></div>
 <audio id="mix" data-start="0" data-duration="{END:.2f}" data-track-index="10" src="assets/mix.wav" data-volume="1"></audio>
 </div>
@@ -105,10 +100,6 @@ function photo(i,t,d,r){ft("#pr"+i,{opacity:1,scale:1.16,rotation:r*2.2,y:40},{o
 function tag(i,a,b){const s=b-a<1.2;ft("#p"+i,{opacity:1,scale:.6,y:36},{opacity:1,scale:1,y:0,duration:s?.2:.34,ease:"back.out(1.9)"},a);
   if(b-a>1.2)tl.to("#p"+i,{opacity:0,y:18,duration:.12,ease:"power2.in"},b-.13);}
 '''+"\n".join(js)+f'''
-ft("#logo",{{scale:.55,opacity:0,rotation:-8}},{{scale:1,opacity:1,rotation:0,duration:.48,ease:"back.out(1.7)"}},{OUT});
-tl.to("#logo",{{scale:1.04,duration:1.8,ease:"none"}},{OUT+.5});
-tl.set("#op",{{opacity:0}},{OUT-.2:.3f});
-ft("#op",{{clipPath:"inset(-40px 100% -40px -40px)",opacity:1}},{{clipPath:"inset(-40px -40px -40px -40px)",duration:.34,ease:"power3.out"}},{q(160)});
 tl.set({{}},{{}},{END:.2f});
 window.__timelines["main"]=tl;
 </script></body></html>

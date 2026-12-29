@@ -64,7 +64,5 @@
 ["sfx/transitions/whoosh-05.mp3", 0.93, 145, -10, 0],
 ["sfx/kit/ui/pop-loud.mp3", null, 145.042, -7, 0],
 ["sfx/kit/ui/pop-loud.mp3", null, 152.125, -7, 0],
-["transitions/film-burn-01.mp3", 0.36, 154, -11, 0],
-["sfx/impact/bass-drop.mp3", 0.08, 159, -9, 0],
-["sfx/cinematic/sparkle.mp3", 0.47, 160, -11, 0]
+["transitions/film-burn-01.mp3", 0.36, 154, -11, 0]
 ]

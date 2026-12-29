@@ -1,7 +1,7 @@
 """voice + song + sfx on the 125 BPM grid. usage: mix.py <song stereo 48k wav> <vo wav> <workspace assets dir> <out.wav>
 The song is the client's choice (copyrighted) and is not stored in git."""
 import sys,subprocess,numpy as np
-song,vo,A,out=sys.argv[1:5];SR=48000;END=78.72;N=int(END*SR);B=.48
+song,vo,A,out=sys.argv[1:5];SR=48000;END=77.28;N=int(END*SR);B=.48
 def rd(f,ch=2): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac",str(ch),"-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).copy()
 db=lambda d:10**(d/20)
 def put(y,x,t,g=1,fi=.004,fo=.02):
