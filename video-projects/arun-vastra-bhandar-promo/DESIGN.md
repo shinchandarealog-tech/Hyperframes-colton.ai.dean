@@ -26,3 +26,10 @@ No text over faces, no text outside the Reels safe area (x 65-1015, y 270-1250),
 - "जरूर देखना" shot must show the whole अरुण sign (clip 0394); text sits below the sign.
 - KURTA label goes on the host in a kurta (3927), not on another person. Seller swirling the lehenga (3936 @13.4, slow) at 0:37.
 - Louder: about -11 LUFS overall, song about 12 dB under the voice.
+
+## v8 / v9 (client feedback)
+- v8: the 1:00 sherwani shot plays as a full turn (beats 124-130); hand close-up removed.
+- v9: client found it "too simple". Lower captions ~30% bigger and pop in; more big words behind the person; a sound on every caption, big word and transition.
+- Chorus = client's own photos (`edit-data/photos.py`): a print lands on a pile with each camera click, 3 per outfit.
+- 13 transitions, each tied to the story. Camera moves (whip, zoom-through, spin) are baked by `edit-data/fx.py`: never a shake inside a shot.
+- Build order: build-cut-v4 -> matte -> photos -> fx -> mix -> build-html-v4 -> render.

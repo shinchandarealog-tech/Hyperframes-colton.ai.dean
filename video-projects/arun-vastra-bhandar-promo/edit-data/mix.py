@@ -23,7 +23,7 @@ f=int(1.1*SR);M[-f:]*=np.linspace(1,0,f)[:,None]**1.2
 X=np.zeros((N,2),np.float32);K=A+"/sfx/kit/transitions/";W=A+"/sfx/transitions/"
 import json,os
 for fn,pk,b,gd,ml in json.load(open(os.path.dirname(os.path.abspath(__file__))+"/sfx.json")):
-    x=rd(f"{A}/{fn}");x=x[:int(ml*SR)] if ml else x;x/=np.abs(x).max()+1e-6;put(X,x,b*B-pk,db(gd),.004,.06)
+    x=rd(f"{A}/{fn}");x=x[:int(ml*SR)] if ml else x;x/=np.abs(x).max()+1e-6;pk=np.abs(x).max(1).argmax()/SR if pk is None else pk;put(X,x,b*B-pk,db(gd),.004,.06)
 V=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af","acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5","-f","f32le","-"],input=V.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).reshape(-1,1)[:N]
 V=V*db(-15.4)/np.sqrt((V[int(1*SR):int(54*SR)]**2).mean())   # evened out, then everything goes up together
 y=V+M+X

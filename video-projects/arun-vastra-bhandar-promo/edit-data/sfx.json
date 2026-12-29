@@ -1,205 +1,70 @@
 [
-[
-"sfx/transitions/whoosh-06.mp3",
-0.73,
-10,
--20,
-0
-],
-[
-"sfx/kit/transitions/swoosh-short-3.mp3",
-0.08,
-28,
--19,
-0
-],
-[
-"transitions/film-burn-02.mp3",
-0.34,
-31,
--17,
-0
-],
-[
-"sfx/transitions/whoosh-07.mp3",
-0.93,
-49,
--20,
-0
-],
-[
-"transitions/red-light-leak.mp3",
-0.44,
-70,
--16,
-0
-],
-[
-"sfx/kit/transitions/fast-whoosh.mp3",
-0.09,
-77,
--19,
-0
-],
-[
-"sfx/transitions/whoosh-05.mp3",
-0.93,
-85,
--20,
-0
-],
-[
-"sfx/kit/transitions/flash.mp3",
-0.32,
-93,
--20,
-0.9
-],
-[
-"transitions/film-burn-01.mp3",
-0.36,
-105,
--16,
-0
-],
-[
-"sfx/kit/transitions/swoosh-short.mp3",
-0.09,
-107,
--19,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-108,
--14,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-110,
--14,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-112,
--14,
-0
-],
-[
-"sfx/cinematic/riser.mp3",
-2.98,
-114,
--24,
-3.1
-],
-[
-"sfx/impact/bass-drop.mp3",
-0.08,
-114,
--12,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-114,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-115,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-116,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-117,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-118,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-119,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-120,
--11,
-0
-],
-[
-"sfx/kit/ui/camera-shutter.mp3",
-0.13,
-121,
--11,
-0
-],
-[
-"transitions/mix-film-burn.mp3",
-0.35,
-122,
--16,
-0
-],
-[
-"sfx/kit/transitions/flash.mp3",
-0.32,
-137,
--20,
-0.9
-],
-[
-"sfx/transitions/whoosh-06.mp3",
-0.73,
-145,
--20,
-0
-],
-[
-"transitions/film-burn-01.mp3",
-0.36,
-154,
--17,
-0
-],
-[
-"sfx/impact/bass-drop.mp3",
-0.08,
-159,
--14,
-0
-],
-[
-"sfx/cinematic/sparkle.mp3",
-0.47,
-160,
--18,
-0
-]
+["sfx/kit/ui/pop-loud.mp3", null, 0.25, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 6, -9, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 11.042, -7, 0],
+["sfx/transitions/whoosh-06.mp3", 0.73, 15, -10, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 19.542, -7, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 23.375, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 29, -9, 0],
+["transitions/film-burn-02.mp3", 0.34, 31, -10, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 31.083, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 39, -9, 0],
+["sfx/kit/ui/chime-hit-bell.mp3", null, 39, -13, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 44.208, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 49, -9, 0],
+["sfx/transitions/whoosh-07.mp3", 0.93, 49, -10, 0],
+["sfx/cinematic/sparkle.mp3", null, 50, -16, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 55.042, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 59.5, -9, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 62.042, -7, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 63.042, -7, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 65.042, -7, 0],
+["transitions/red-light-leak.mp3", 0.44, 70, -10, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 70.458, -7, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 75.042, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 77, -9, 0],
+["sfx/transitions/whoosh-05.mp3", 0.93, 77, -9, 0],
+["sfx/cinematic/sparkle.mp3", null, 77.6, -13, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 80.042, -7, 0],
+["sfx/transitions/whoosh-06.mp3", 0.73, 85, -10, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 88.042, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 93, -9, 0],
+["sfx/transitions/whoosh-07.mp3", 0.93, 93, -11, 0],
+["sfx/cinematic/sparkle.mp3", null, 93.8, -13, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 98, -9, 0],
+["sfx/kit/ui/chime-hit-bell.mp3", null, 98, -12, 0],
+["transitions/film-burn-01.mp3", 0.36, 105, -10, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 107, -9, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 107, -8, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 108, -9, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 108, -8, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 110, -9, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 110, -8, 0],
+["sfx/cinematic/riser.mp3", 2.98, 114, -15, 3.1],
+["sfx/impact/bass-drop.mp3", 0.08, 114, -7, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 114, -3.5, 0],
+["sfx/kit/transitions/flash.mp3", 0.32, 114, -12, 0.9],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 115, -3.5, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 116, -3.5, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 117, -3.5, 0],
+["sfx/kit/transitions/flash.mp3", 0.32, 117, -12, 0.9],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 118, -3.5, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 119, -3.5, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 120, -3.5, 0],
+["sfx/kit/transitions/flash.mp3", 0.32, 120, -12, 0.9],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 120.5, -3.5, 0],
+["sfx/kit/ui/camera-shutter.mp3", 0.13, 121, -3.5, 0],
+["transitions/mix-film-burn.mp3", 0.35, 122, -10, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 122.167, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 124, -9, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 132.042, -7, 0],
+["sfx/kit/impact/deep-bass.mp3", null, 137, -9, 0],
+["sfx/kit/ui/chime-hit-bell.mp3", null, 137, -13, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 140.875, -7, 0],
+["sfx/transitions/whoosh-05.mp3", 0.93, 145, -10, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 145.042, -7, 0],
+["sfx/kit/ui/pop-loud.mp3", null, 152.125, -7, 0],
+["transitions/film-burn-01.mp3", 0.36, 154, -11, 0],
+["sfx/impact/bass-drop.mp3", 0.08, 159, -9, 0],
+["sfx/cinematic/sparkle.mp3", 0.47, 160, -11, 0]
 ]
