@@ -1,6 +1,6 @@
 """Original premium real-estate BGM (synthesised, no samples or licence issues). ~96 BPM, A minor / C major."""
 import numpy as np,wave,sys
-SR=44100;BAR=49.8/20;B=BAR/4;END=54.5;N=int(END*SR);rng=np.random.default_rng(11);L=np.zeros(N);R=np.zeros(N)
+SR=44100;CUT=29/30;BAR=(49.8-CUT)/20;B=BAR/4;END=54.5-CUT;N=int(END*SR);rng=np.random.default_rng(11);L=np.zeros(N);R=np.zeros(N)
 t_=lambda d:np.arange(int(d*SR))/SR
 f=lambda m:440*2**((m-69)/12)
 def add(x,at,g=1,p=0):
@@ -35,7 +35,7 @@ for b in range(20):
         for q in range(4):add(H,T+(q+.5)*B,.10,.3)
     if b%4==3 and b>=7:
         for i,m in enumerate([79,83,86,91]):add(piano(m,1.2),T+(2+i*.5)*B,.06,.4)
-T=49.8
+T=49.8-CUT
 for m in(48,60,64,67,72):add(strings(m,4.7),T,.06)
 for i,m in enumerate([48,60,67,72,76,79,84]):add(piano(m,4),T+i*.09,.15,(i-3)*.12)
 add(K,T,.4)
